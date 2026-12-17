@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #174d35;
+  --color-primary-dark: #103524;
+  --color-primary-light: #e7f0ea;
+
+  --color-background: #fafaf7;
+  --color-surface: #ffffff;
+
+  --color-text: #17211b;
+  --color-muted: #777f78;
+  --color-border: #eaece8;
+
+  --font-sans: "Inter", sans-serif;
+}
+
+/* Global dark theme colors */
+.dark {
+  --color-primary: #20b978;
+  --color-primary-dark: #15945f;
+  --color-primary-light: #1e392b;
+
+  --color-background: #101914;
+  --color-surface: #1b2921;
+
+  --color-text: #f3f5f3;
+  --color-muted: #a3ada6;
+  --color-border: #34443a;
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+/* HTML settings */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Body settings */
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Accessibility: visible keyboard focus */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Make interactive elements show a pointer */
+button,
+a {
+  cursor: pointer;
+}
+
+/* Improve text selection visibility */
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
