@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
 import MobileBottomNav from "./components/layout/MobileBottomNav";
 
 import Home from "./pages/Home";
@@ -14,6 +14,7 @@ import Checkout from "./pages/Checkout";
 import OrderConfirmation from "./pages/OrderConfirmation";
 import About from "./pages/About";
 import Categories from "./pages/Categories";
+
 // Handle navigation to page sections using URL hashes
 function HashScrollHandler() {
   const location = useLocation();
@@ -45,13 +46,12 @@ function HashScrollHandler() {
 function App() {
   return (
     <BrowserRouter>
-      {/* Global Hash Navigation */}
       <HashScrollHandler />
 
       {/* Global Navbar */}
       <Navbar />
 
-      {/* Application Pages */}
+      {/* Application Pages and Global Footer */}
       <div className="pb-[calc(76px+env(safe-area-inset-bottom))] md:pb-0">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -72,6 +72,9 @@ function App() {
 
           <Route path="/categories" element={<Categories />} />
         </Routes>
+
+        {/* Footer appears on every route */}
+        <Footer />
       </div>
 
       {/* Global Mobile Bottom Navigation */}

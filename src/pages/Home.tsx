@@ -7,7 +7,6 @@ import Categories from "../sections/Categories";
 import FeaturedProducts from "../sections/FeaturedProducts";
 import PromoBanner from "../sections/PromoBanner";
 import Benefits from "../sections/Benefits";
-import Footer from "../components/layout/Footer";
 
 function Home() {
   const location = useLocation();
@@ -17,7 +16,6 @@ function Home() {
 
     const sectionId = location.hash.substring(1);
 
-    // Wait until the page has rendered before scrolling
     requestAnimationFrame(() => {
       document.getElementById(sectionId)?.scrollIntoView({
         behavior: "smooth",
@@ -36,7 +34,6 @@ function Home() {
         <FeaturedProducts />
         <PromoBanner />
         <Benefits />
-        <Footer />
       </main>
     </>
   );
